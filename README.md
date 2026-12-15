@@ -22,7 +22,7 @@ Este repositorio es un *fork* y extensión directa del proyecto previo desarroll
 
 A diferencia del *Next Release Problem* (NRP) determinista clásico, la extensión implementa el modelo **Consonant NRP** propuesto por Casanova Pietroboni, Schab y Prado (2024) sin alterar su formulación matemática:
 
-- **Integración nativa con Redmine**: respeto de precedencias entre peticiones (IssueRelation), utilidad (b) tomada desde la prioridad nativa de Redmine (seteada de forma estándar o como resultado del proceso previo de Priorización), y guardado/sobrescritura directa del plan seleccionado sobre la Target Version (fixed_version_id), permitiendo probar nuevas corridas sin alterar lo ya guardado.
+- **Integración nativa con Redmine**: respeto de precedencias entre peticiones (`IssueRelation`), utilidad (`b`) tomada desde la prioridad nativa de Redmine (seteada de forma estándar o como resultado del proceso previo de Priorización), y guardado/sobrescritura directa del plan seleccionado sobre la Target Version (`fixed_version_id`), permitiendo probar nuevas corridas sin alterar lo ya guardado.
 - **Esfuerzos difusos trapezoidales** (`e1`, `e2`, `e3`, `e4`) por requerimiento (`0 <= e1 <= e2 <= e3 <= e4`), junto con el registro de esfuerzo real consumido (`real_effort`).
 - **Presupuesto / capacidad difusa** del ciclo (`p1`, `p2`, `p3`, `p4`) y secuencia discreta de niveles de corte alfa (`AC`, terminando en `1.0`).
 - **Familia consonante de planes**: solución anidada compuesta por un **Núcleo Seguro** (planes de necesidad) y un conjunto contingente de **Holgura / XP Slack** (planes de posibilidad), maximizando el beneficio esperado (`E[Z]`).
@@ -47,15 +47,13 @@ Los bocetos iniciales del flujo completo del módulo NRP (5 pantallas) están di
 - [ ] **Objetivo 4 — Cliente HTTP + Solver Consonant NRP**: integración desacoplada con la API FastAPI para instanciar y resolver el modelo difuso exacto.
 - [ ] **Objetivo 5 — Visualización consonante, recálculo automático y volcado a Redmine**: interfaz para interpretar `X_Nec` / `X_Pos`, recalcular `Pos` / `Nec` y `E[Z̃]` ante cambios de esfuerzo y guardar/sobrescribir el plan sobre `fixed_version_id`.
 - [ ] **Objetivo 6 — Validación**: casos de estudio, pruebas automatizadas y evaluación con usuarios.
-
 ---
 
 ## Puesta en Marcha en Desarrollo (Docker)
 
 ### Requisitos
 - [Docker](https://docs.docker.com/engine/install/ubuntu/) y Docker Compose.
-- *(Opcional)* [Mise](https://mise.jdx.dev/) / `direnv` para sumar `./bin` al `PATH` automáticamente.
-
+  
 ### Pasos para levantar el entorno local
 
 1. **Crear el archivo de reinicio requerido por `docker-compose.dev.yaml`** (evita que Docker monte una carpeta en su lugar):
